@@ -16,7 +16,7 @@ void ForEachObject(const FObjectVisitor& ObjectVisitor)
 	{
 		FUObjectItem* ObjectItem = GUObjectArray.IndexToObject(Iterator.GetIndex());
 		check(ObjectItem);
-		UObjectBase* ObjectBase = ObjectItem->Object;
+		UObjectBase* ObjectBase = ObjectItem->GetObject();
 		check(ObjectBase);
 		static_assert(sizeof(UObject) == sizeof(UObjectBase));
 		UObject* Object = static_cast<UObject*>(ObjectBase);
